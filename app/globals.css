@@ -222,3 +222,7 @@ a.btn,a.lnk{text-decoration:none}
 .task .tn .mlab span{flex:none;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--blue2);background:var(--soft);padding:3px 8px;border-radius:999px}
 .task .tn .mlab input{flex:1}
 .task .tn .mlab .mi{margin-top:0}
+/* Line frequency, hours and remove up with the materials box, all the same height */
+.task:not(.th)>select,.task:not(.th)>input[type=number],.task:not(.th)>.x{align-self:end}
+.task:not(.th)>select,.task:not(.th)>input[type=number],.task .tn .mlab .mi{height:36px;box-sizing:border-box}
+.task:not(.th)>.x{min-height:36px;height:36px}
