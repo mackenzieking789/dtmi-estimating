@@ -8,7 +8,7 @@ import { Builder } from "../builder";
 export default async function AgreementPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const supabase = await createClient();
-  const [me, { catalog, order }, { data }] = await Promise.all([
+  const [me, { catalog, order, terms }, { data }] = await Promise.all([
     loadMe(supabase),
     loadCatalog(supabase),
     supabase.from("agreements").select(AGREEMENT_SELECT).eq("id", id).maybeSingle(),
@@ -20,7 +20,7 @@ export default async function AgreementPage({ params }: { params: Promise<{ id: 
   return (
     <>
       <Header name={me.name} />
-      <Builder initial={initial} catalog={catalog} order={order} />
+      <Builder initial={initial} catalog={catalog} order={order} terms={terms} />
     </>
   );
 }

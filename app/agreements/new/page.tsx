@@ -9,7 +9,7 @@ import { Builder } from "../builder";
 export default async function NewAgreement({ searchParams }: { searchParams: Promise<{ from?: string }> }) {
   const { from } = await searchParams;
   const supabase = await createClient();
-  const [me, { catalog, order, defaults }] = await Promise.all([loadMe(supabase), loadCatalog(supabase)]);
+  const [me, { catalog, order, defaults, terms }] = await Promise.all([loadMe(supabase), loadCatalog(supabase)]);
 
   let initial = blankAgreement(defaults, me.name);
   if (from) {
@@ -26,7 +26,7 @@ export default async function NewAgreement({ searchParams }: { searchParams: Pro
   return (
     <>
       <Header name={me.name} />
-      <Builder initial={initial} catalog={catalog} order={order} />
+      <Builder initial={initial} catalog={catalog} order={order} terms={terms} />
     </>
   );
 }
