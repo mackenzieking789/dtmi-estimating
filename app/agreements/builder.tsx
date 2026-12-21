@@ -255,7 +255,7 @@ export function Builder({ initial, catalog, order, terms }: { initial: Agreement
         <div className="side">
           <div className="sum">
             <div className="big"><small>Year 1 price</small><b>{money(c.y1)}</b></div>
-            <div><small>{a.billing} invoice</small><b>{money(c.y1 / PER[a.billing])}</b></div>
+            <div><small>{a.billing === "Annually" ? "Annual" : a.billing} invoice</small><b>{money(c.y1 / PER[a.billing])}</b></div>
             <div><small>Margin (internal)</small><b>{(c.margin * 100).toFixed(1)}%</b></div>
           </div>
           <Preview a={a} c={c} typeName={typeName} terms={terms} />
@@ -391,6 +391,7 @@ function Preview({ a, c, typeName, terms }: { a: Agreement; c: ReturnType<typeof
     <div className="paper">
       <div className="dh">
         <div>
+          <img src="/logo.png" alt="Daikin TMI" className="doclogo" />
           <h2>Service Agreement</h2>
           <small>Quote {ph(a.num, "number assigned on save")}</small>
           <span className="valid">Valid until {fmtD(exp)}</span>
