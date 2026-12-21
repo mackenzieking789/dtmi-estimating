@@ -412,7 +412,7 @@ function Preview({ a, c, typeName, terms }: { a: Agreement; c: ReturnType<typeof
             <thead><tr><th>Equipment</th><th>Tag</th><th>Model</th><th>Serial</th></tr></thead>
             <tbody>
               {a.assets.flatMap((x) => x.units.map((v, i) => (
-                <tr key={x.uid + i}><td>{typeName(x.type)}</td><td>{ph(v.tag, "")}</td><td>{ph(v.model, "Not provided")}</td><td>{ph(v.serial, "Not provided")}</td></tr>
+                <tr key={x.uid + i}><td>{typeName(x.type)}</td><td>{ph(v.tag, "")}</td><td>{v.model || <em className="tbg">To be gathered onsite</em>}</td><td>{v.serial || <em className="tbg">To be gathered onsite</em>}</td></tr>
               )))}
             </tbody>
           </table>
