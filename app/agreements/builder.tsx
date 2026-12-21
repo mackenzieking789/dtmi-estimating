@@ -401,7 +401,7 @@ function Preview({ a, c, typeName, terms }: { a: Agreement; c: ReturnType<typeof
       <div className="two">
         <div><small>Customer</small><b>{ph(a.cust.name, "Customer name")}</b><br />{ph(a.cust.site, "Site")}<br />{ph(a.cust.addr, "Address")}</div>
         <div><small>Contact</small>{ph(a.cust.contact, "Contact")}<br />{ph(a.cust.email, "Email")}<br />{ph(a.cust.phone, "Phone")}</div>
-        <div><small>Term</small>{a.term} year{a.term > 1 ? "s" : ""} from {startD ? fmtD(startD) : <span className="ph">start date</span>}</div>
+        <div><small>Term</small>{a.term} year{a.term > 1 ? "s" : ""}{startD ? ` from ${fmtD(startD)}` : ""}</div>
         <div><small>Coverage</small>{COV[a.coverage].n}, billed {a.billing.toLowerCase()}</div>
       </div>
 
