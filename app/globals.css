@@ -182,6 +182,9 @@ details.units summary{cursor:pointer;padding:10px 12px;font-weight:600;font-size
 .paper .sig{font-family:Allura,cursive;font-size:34px;line-height:1;color:#0b2a4a;height:40px}
 .paper .sg{border-top:1px solid #14191f;padding-top:6px;font-size:13px}
 .paper .tc{color:#5d6873;font-style:italic;border:1px dashed #cfd6dc;padding:12px;border-radius:6px}
+.paper ol.terms{margin:8px 0 0;padding-left:22px;font-size:11px;line-height:1.45;color:#3a444d;columns:2 320px;column-gap:28px}
+.paper ol.terms li{break-inside:avoid;margin-bottom:8px}
+.paper ol.terms p{margin:0 0 6px}
 .paper .valid{display:inline-block;margin-top:4px;background:#eaf5fd;color:#0b6fae;font-weight:700;padding:2px 8px;border-radius:4px;font-size:12px}
 .dlg .r{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .mg{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:2px 0 4px}
@@ -214,3 +217,14 @@ input.need{border-color:#f0b429;background:#fff8e1}
 .inline{display:inline}
 a.btn,a.lnk{text-decoration:none}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+
+.task .tn .mlab{margin-top:6px;display:flex;align-items:center;gap:8px;flex-direction:row;color:var(--ink)}
+.task .tn .mlab span{flex:none;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--blue2);background:var(--soft);padding:3px 8px;border-radius:999px}
+.task .tn .mlab input{flex:1}
+.task .tn .mlab .mi{margin-top:0}
+/* Line frequency, hours and remove up with the materials box, all the same height */
+.task:not(.th)>select,.task:not(.th)>input[type=number],.task:not(.th)>.x{align-self:end}
+.task:not(.th)>select,.task:not(.th)>input[type=number],.task .tn .mlab .mi{height:36px;box-sizing:border-box}
+.task:not(.th)>.x{min-height:36px;height:36px}
+.paper .doclogo{display:block;height:28px;width:auto;margin:0 0 14px}
+.paper .tbg{color:#5d6873}

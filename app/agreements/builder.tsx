@@ -12,7 +12,7 @@ import { saveAgreement } from "./actions";
 const STEPS = ["Customer", "Equipment", "Pricing"];
 const num = (v: string) => Number(v) || 0;
 
-export function Builder({ initial, catalog, order }: { initial: Agreement; catalog: Catalog; order: string[] }) {
+export function Builder({ initial, catalog, order, terms }: { initial: Agreement; catalog: Catalog; order: string[]; terms: string[] }) {
   const router = useRouter();
   const [a, setA] = useState<Agreement>(initial);
   const [step, setStep] = useState(0);
@@ -255,10 +255,10 @@ export function Builder({ initial, catalog, order }: { initial: Agreement; catal
         <div className="side">
           <div className="sum">
             <div className="big"><small>Year 1 price</small><b>{money(c.y1)}</b></div>
-            <div><small>{a.billing} invoice</small><b>{money(c.y1 / PER[a.billing])}</b></div>
+            <div><small>{a.billing === "Annually" ? "Annual" : a.billing} invoice</small><b>{money(c.y1 / PER[a.billing])}</b></div>
             <div><small>Margin (internal)</small><b>{(c.margin * 100).toFixed(1)}%</b></div>
           </div>
-          <Preview a={a} c={c} typeName={typeName} />
+          <Preview a={a} c={c} typeName={typeName} terms={terms} />
         </div>
       </div>
 
@@ -352,7 +352,10 @@ function AssetCard({ x, name, upAsset, remove, reset }: { x: Asset; name: string
               {k.custom
                 ? <input type="text" value={k.n} placeholder="Describe the task" aria-label="Custom task" onChange={(e) => upAsset(x.uid, (d) => { d.tasks[i].n = e.target.value; })} />
                 : <span>{k.n}</span>}
-              <input type="text" className="mi" value={k.mat} placeholder="Materials, comma separated" aria-label="Materials for this task" onChange={(e) => upAsset(x.uid, (d) => { d.tasks[i].mat = e.target.value; })} />
+              <label className="mlab">
+                <span>Materials</span>
+                <input type="text" className="mi" value={k.mat} placeholder="None. Add materials, comma separated" onChange={(e) => upAsset(x.uid, (d) => { d.tasks[i].mat = e.target.value; })} />
+              </label>
             </div>
             <select value={k.f} aria-label="Frequency" onChange={(e) => upAsset(x.uid, (d) => { const f = e.target.value as Exclude<Freq, "C">; d.tasks[i].f = f; d.tasks[i].m = [...DEFM[f]]; })}>
               {(Object.keys(FN) as Exclude<Freq, "C">[]).map((f) => <option key={f} value={f}>{FN[f]}</option>)}
@@ -372,7 +375,7 @@ function AssetCard({ x, name, upAsset, remove, reset }: { x: Asset; name: string
   );
 }
 
-function Preview({ a, c, typeName }: { a: Agreement; c: ReturnType<typeof calc>; typeName: (id: string) => string }) {
+function Preview({ a, c, typeName, terms }: { a: Agreement; c: ReturnType<typeof calc>; typeName: (id: string) => string; terms: string[] }) {
   const pk = Math.max(...c.mo, 1);
   const startD = a.start ? new Date(a.start + "T12:00") : null;
   const prep = a.sentAt ? new Date(a.sentAt) : new Date();
@@ -388,6 +391,7 @@ function Preview({ a, c, typeName }: { a: Agreement; c: ReturnType<typeof calc>;
     <div className="paper">
       <div className="dh">
         <div>
+          <img src="/logo.png" alt="Daikin TMI" className="doclogo" />
           <h2>Service Agreement</h2>
           <small>Quote {ph(a.num, "number assigned on save")}</small>
           <span className="valid">Valid until {fmtD(exp)}</span>
@@ -408,7 +412,7 @@ function Preview({ a, c, typeName }: { a: Agreement; c: ReturnType<typeof calc>;
             <thead><tr><th>Equipment</th><th>Tag</th><th>Model</th><th>Serial</th></tr></thead>
             <tbody>
               {a.assets.flatMap((x) => x.units.map((v, i) => (
-                <tr key={x.uid + i}><td>{typeName(x.type)}</td><td>{ph(v.tag, "")}</td><td>{ph(v.model, "Not provided")}</td><td>{ph(v.serial, "Not provided")}</td></tr>
+                <tr key={x.uid + i}><td>{typeName(x.type)}</td><td>{ph(v.tag, "")}</td><td>{v.model || <em className="tbg">To be gathered onsite</em>}</td><td>{v.serial || <em className="tbg">To be gathered onsite</em>}</td></tr>
               )))}
             </tbody>
           </table>
@@ -472,8 +476,12 @@ function Preview({ a, c, typeName }: { a: Agreement; c: ReturnType<typeof calc>;
         <div><div className="sig" /><div className="sg"><b>Customer signature</b><br />Name and title: ____________________<br />Date: ____________________</div></div>
         <div><div className="sig">{name}</div><div className="sg"><b>{name}</b>, Account manager<br />Signed electronically<br />Date: {fmtD(prep)}</div></div>
       </div>
-      <h3>Standard terms and conditions</h3>
-      <div className="tc">Your standard terms and conditions print here on every agreement, unchanged. Waiting on the final text.</div>
+      <h3>Terms &amp; Conditions of Sale</h3>
+      {terms.length ? (
+        <ol className="terms">
+          {terms.map((t, i) => <li key={i}>{t.split("\n\n").map((para, j) => <p key={j}>{para}</p>)}</li>)}
+        </ol>
+      ) : <div className="tc">Standard terms and conditions are missing. Ask an admin to load them.</div>}
     </div>
   );
 }
