@@ -228,3 +228,5 @@ a.btn,a.lnk{text-decoration:none}
 .task:not(.th)>.x{min-height:36px;height:36px}
 .paper .doclogo{display:block;height:28px;width:auto;margin:0 0 14px}
 .paper .tbg{color:#5d6873}
+a.chip{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
+a.chip.on{color:var(--card)}

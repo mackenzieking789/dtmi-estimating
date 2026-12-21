@@ -56,7 +56,7 @@ export default async function Landing({ searchParams }: { searchParams: Promise<
             <input name="q" type="search" placeholder="Search customer, site or quote number" defaultValue={q} aria-label="Search agreements" />
             <div className="chips">
               {FILTERS.map((x) => (
-                <Link key={x} href={href(x)} className={`chip ${f === x ? "on" : ""}`} style={{ display: "inline-flex", alignItems: "center", textDecoration: "none", color: "inherit" }}>
+                <Link key={x} href={href(x)} className={`chip ${f === x ? "on" : ""}`}>
                   {x[0].toUpperCase() + x.slice(1)}
                 </Link>
               ))}

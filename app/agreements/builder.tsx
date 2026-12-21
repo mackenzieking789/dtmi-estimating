@@ -392,7 +392,7 @@ function Preview({ a, c, typeName, terms }: { a: Agreement; c: ReturnType<typeof
       <div className="dh">
         <div>
           <img src="/logo.png" alt="Daikin TMI" className="doclogo" />
-          <h2>Service Agreement</h2>
+          <h2>Maintenance Agreement</h2>
           <small>Quote {ph(a.num, "number assigned on save")}</small>
           <span className="valid">Valid until {fmtD(exp)}</span>
         </div>
@@ -401,7 +401,7 @@ function Preview({ a, c, typeName, terms }: { a: Agreement; c: ReturnType<typeof
       <div className="two">
         <div><small>Customer</small><b>{ph(a.cust.name, "Customer name")}</b><br />{ph(a.cust.site, "Site")}<br />{ph(a.cust.addr, "Address")}</div>
         <div><small>Contact</small>{ph(a.cust.contact, "Contact")}<br />{ph(a.cust.email, "Email")}<br />{ph(a.cust.phone, "Phone")}</div>
-        <div><small>Term</small>{a.term} year{a.term > 1 ? "s" : ""} from {startD ? fmtD(startD) : <span className="ph">start date</span>}</div>
+        <div><small>Term</small>{a.term} year{a.term > 1 ? "s" : ""}{startD ? ` from ${fmtD(startD)}` : ""}</div>
         <div><small>Coverage</small>{COV[a.coverage].n}, billed {a.billing.toLowerCase()}</div>
       </div>
 
@@ -456,7 +456,7 @@ function Preview({ a, c, typeName, terms }: { a: Agreement; c: ReturnType<typeof
                 {c.years[0].man && <tr><td>Adjustment</td><td className="num">{c.y1 - c.calcY1 < 0 ? "-" : ""}{money(Math.abs(c.y1 - c.calcY1))}</td></tr>}
               </>
             )}
-            <tr className="tot"><td>Annual service agreement price{a.term > 1 ? ", year 1" : ""}</td><td className="num">{money(c.y1)}</td></tr>
+            <tr className="tot"><td>Annual maintenance agreement price{a.term > 1 ? ", year 1" : ""}</td><td className="num">{money(c.y1)}</td></tr>
             {a.term === 1 && <tr><td>Billed {a.billing.toLowerCase()}</td><td className="num">{money(c.y1 / per)}{per > 1 ? " per invoice" : ""}</td></tr>}
           </tbody>
         </table>
